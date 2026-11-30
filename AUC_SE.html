@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Sizing a Credit Validation Sample: The Standard Error of the AUC in Population Coordinates</title>
+<link rel="canonical" href="https://ghstmann.github.io/AUC_SE.html">
 
-<!-- Google Scholar indexing tags. citation_title and citation_publication_date are
-     required for inclusion. No citation_pdf_url, because the full text is not hosted
-     here; Scholar accepts a complete author-written abstract in its place. -->
 <meta name="citation_title" content="Sizing a Credit Validation Sample: The Standard Error of the AUC in Population Coordinates">
 <meta name="citation_author" content="Mann, Christopher">
 <meta name="citation_author_institution" content="Enterprise Risk Management Program, School of Professional Studies, Columbia University">
@@ -17,138 +15,76 @@
 <meta name="citation_author_institution" content="Enterprise Risk Management Program, School of Professional Studies, Columbia University">
 <meta name="citation_author_email" content="ql2540@columbia.edu">
 <meta name="citation_publication_date" content="2026/09/03">
+<meta name="citation_technical_report_institution" content="Enterprise Risk Management Program, School of Professional Studies, Columbia University">
 <meta name="citation_keywords" content="AUC; accuracy ratio; average default position; standard error; credit rating validation; bootstrap">
-<meta name="citation_abstract_html_url" content="https://ghstmann.github.io/AUC_SE.html">
 
-<meta name="description" content="Working paper. The variance of the AUC decomposes into two second-moment estimators, one for defaulter positions and one for non-defaulter positions, divided by their counts.">
+<meta name="description" content="Working paper. The variance of the AUC is the sum of two second moment estimators, one for defaulter positions and one for non-defaulter positions, divided by their counts.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sizing a Credit Validation Sample: The Standard Error of the AUC in Population Coordinates">
+<meta property="og:description" content="Working paper by Christopher Mann and Qiuyu Lai. The variance of the AUC is the sum of two second moment estimators, one for each leg, divided by their counts.">
+<meta property="og:url" content="https://ghstmann.github.io/AUC_SE.html">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='14'%3E%C2%A7%3C/text%3E%3C/svg%3E">
 
 <style>
-  :root {
-    --ink: #16181d;
-    --muted: #595f6b;
-    --rule: #d8dce3;
-    --bg: #ffffff;
-    --link: #1a4f8a;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.62 ui-serif, Georgia, "Times New Roman", serif;
-  }
-  .wrap {
-    max-width: 44rem;
-    margin: 0 auto;
-    padding: 3rem 1rem 4rem;
-  }
-  h1 {
-    font-size: 1.6rem;
-    line-height: 1.28;
-    font-weight: 600;
-    margin: 0 0 1rem;
-    letter-spacing: -0.01em;
-  }
-  .authors {
-    font-size: 1.05rem;
-    margin: 0 0 0.35rem;
-  }
-  .affil, .meta {
-    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.88rem;
-    color: var(--muted);
-    margin: 0 0 0.3rem;
-  }
-  .meta { margin-top: 0.9rem; }
-  hr {
-    border: 0;
-    border-top: 1px solid var(--rule);
-    margin: 1.6rem 0;
-  }
-  h2 {
-    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 0.6rem;
-  }
-  .abstract { margin: 0 0 2rem; }
-  .abstract p { margin: 0; text-align: justify; }
-  ul { margin: 0; padding-left: 1.2rem; }
-  li { margin-bottom: 0.4rem; }
-  a { color: var(--link); }
-  footer {
-    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin-top: 2.5rem;
-  }
-  @media (max-width: 480px) {
-    .wrap { padding-top: 2rem; }
-    h1 { font-size: 1.35rem; }
-    .abstract p { text-align: left; }
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ink: #e7e9ee;
-      --muted: #a0a7b4;
-      --rule: #343a44;
-      --bg: #15171b;
-      --link: #86b6ea;
-    }
-  }
-  @media print {
-    body { font-size: 11pt; }
-    .wrap { padding: 0; max-width: none; }
-  }
+:root { --ink:#111; --bg:#fff; --link:#234a78; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:18px/1.5 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif; }
+.wrap { max-width:34em; margin:0 auto; padding:3rem 1.1rem 5rem; }
+h1 { font-size:1.35em; font-weight:400; line-height:1.3; text-wrap:balance; margin:0 0 .7em; }
+h2 { font-size:1em; font-weight:400; font-style:italic; margin:1.7em 0 .35em; }
+p { margin:0 0 .7em; }
+.affil, footer { font-size:.9em; }
+ul { list-style:none; margin:2em 0 0; padding:0; }
+li { margin-bottom:1.3em; }
+footer { margin-top:3.5em; }
+a { color:var(--link); text-decoration-thickness:from-font; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink:#e6e6e6; --bg:#16181b; --link:#8fb6e4; }
+}
+@media print {
+  :root { --ink:#000; --bg:#fff; --link:#000; }
+  body { font-size:11pt; background:#fff; color:#000; }
+  .wrap { max-width:none; padding:0; }
+  a { color:#000; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <h1>Sizing a Credit Validation Sample:<br>The Standard Error of the AUC in Population Coordinates</h1>
+  <h1>Sizing a Credit Validation Sample: The Standard Error of the AUC in Population Coordinates</h1>
 
-  <p class="authors">Christopher Mann and Qiuyu Lai</p>
-  <p class="affil">Enterprise Risk Management Program, School of Professional Studies, Columbia University</p>
-  <p class="affil">September 3, 2026 &middot; Working paper</p>
+  <p>Christopher Mann and Qiuyu Lai</p>
+  <p class="affil">Enterprise Risk Management Program,<br>School of Professional Studies, Columbia University</p>
+  <p class="affil">September 3, 2026</p>
+  <p class="affil">Under review.</p>
 
-  <hr>
+  <h2>Abstract</h2>
 
-  <div class="abstract">
-    <h2>Abstract</h2>
-    <p>The area under the ROC curve (AUC) and its equivalent counterpart, the accuracy
-    ratio (AR), differ mainly in the coordinates each uses. Moving the AUC into the
-    population coordinates of the AR shows that both are simple first moment estimators
-    of defaulter position. This paper extends that analysis to the standard error. We show
-    that the variance of the AUC is the sum of two second moment estimators, one for the
-    defaulter positions and one for the non-defaulter positions, divided by their counts.
-    For the low default rates typical of credit portfolios the default leg dominates. On a
-    panel of rated U.S. public issuers we confirm the decomposition against bootstraps and
-    against the classical Hanley&ndash;McNeil variance. We further test company-level
-    clustering and find minimal impact for low default rate portfolios. The default leg
-    moment is stable and predictable across time, sectors, and rating grades, so analysts
-    can forecast required validation sample sizes. A system with an AUC near 0.85 needs
-    roughly 300 to 450 defaulters to reach a standard error of 0.01.</p>
-  </div>
+  <p>The area under the ROC curve (AUC) and its equivalent counterpart, the accuracy
+  ratio (AR), differ mainly in the coordinates each uses. Moving the AUC into the
+  population coordinates of the AR shows that both are simple first moment estimators
+  of defaulter position. This paper extends that analysis to the standard error. We show
+  that the variance of the AUC is the sum of two second moment estimators, one for the
+  defaulter positions and one for the non-defaulter positions, divided by their counts.
+  For the low default rates typical of credit portfolios the default leg dominates. On a
+  panel of rated U.S. public issuers we confirm the decomposition against bootstraps and
+  against the classical Hanley&ndash;McNeil variance. We further test company-level
+  clustering and find minimal impact for low default rate portfolios. The default leg
+  moment is stable and predictable across time, sectors, and rating grades, so analysts
+  can forecast required validation sample sizes. A system with an AUC near 0.85 needs
+  roughly 300 to 450 defaulters to reach a standard error of 0.01.</p>
 
-  <h2>Keywords</h2>
-  <p class="affil" style="margin-bottom:2rem">AUC &middot; accuracy ratio &middot; average
-  default position &middot; standard error &middot; credit rating validation &middot; bootstrap</p>
-
-  <h2>Full text</h2>
-  <p>The paper is a working paper and the full text is available on request. Email either
-  Christopher Mann at
-  <a href="mailto:cm4082@columbia.edu?subject=Request%20for%20a%20copy%20of%20Sizing%20a%20Credit%20Validation%20Sample">cm4082@columbia.edu</a>
-  or Qiuyu Lai at
-  <a href="mailto:ql2540@columbia.edu?subject=Request%20for%20a%20copy%20of%20Sizing%20a%20Credit%20Validation%20Sample">ql2540@columbia.edu</a>
-  and we will send you a copy.</p>
+  <p>Journal terms restrict what may be posted, so the full text is sent on request.
+  Write to <a href="mailto:cm4082@columbia.edu?subject=Sizing%20a%20Credit%20Validation%20Sample">Christopher Mann</a>
+  or <a href="mailto:ql2540@columbia.edu?subject=Sizing%20a%20Credit%20Validation%20Sample">Qiuyu Lai</a>.</p>
 
   <footer>
-    Christopher Mann, corresponding author &middot;
-    <a href="mailto:cm4082@columbia.edu">cm4082@columbia.edu</a>
+    Mann, C. and Q. Lai (2026). Sizing a Credit Validation Sample: The Standard Error of
+    the AUC in Population Coordinates. Working paper, September 3, 2026.<br>
+    <a href="./">Other papers</a>
   </footer>
 
 </div>
