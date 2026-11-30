@@ -1,0 +1,11 @@
+title: Christopher Mann
+description: Working papers and notes in credit risk.
+url: https://ghstmann.github.io
+baseurl: ""
+
+permalink: /writing/:year/:title/
+
+# README.md is notes for whoever edits the repo, not part of the site.
+exclude:
+  - README.md
+  - .gitignore

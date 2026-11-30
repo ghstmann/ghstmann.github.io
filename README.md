@@ -18,6 +18,25 @@ Abstracts are posted there. Full texts are not, and go out by email on request.
 
 Edit the files here, commit and push. The site rebuilds in about a minute.
 
+## Adding a blog post
+
+Posts are Markdown. Put the file in `_posts/` named `YYYY-MM-DD-title.md`, with
+front matter at the top:
+
+```
+---
+layout: post
+title: "The title"
+summary: "One optional line shown on the Writing page."
+---
+```
+
+`_drafts/` holds unfinished posts and is never published. `_drafts/example-how-a-post-works.md`
+is a working template to copy. Posts appear at `/writing/<year>/<title>/` and are
+listed on `/writing.html`.
+
+The design lives in `_layouts/default.html`. Change it there and every page changes.
+
 ## Adding a paper
 
 1. One self-contained `.html` file per paper, named `<SHORTNAME>.html`, modelled on
