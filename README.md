@@ -11,6 +11,7 @@ Abstracts are posted there. Full texts are not, and go out by email on request.
 |---|---|---|
 | `index.html` | `/` | Index of papers |
 | `AUC_SE.html` | `/AUC_SE.html` | Mann and Lai, *Sizing a Credit Validation Sample* |
+| `PIT_TTC.html` | `/PIT_TTC.html` | Mann and Zhao, *Point-in-Time or Through-the-Cycle?* |
 | `404.html` | — | Not-found page |
 | `robots.txt`, `sitemap.xml` | — | Crawler hints |
 | `.nojekyll` | — | Serves files as-is. Without it, braces in an abstract can break the build. |
