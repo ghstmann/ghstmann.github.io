@@ -1,8 +1,9 @@
-# ghstmann.github.io
+# The site is at https://ghstmann.github.io/
 
-Working-paper pages, served at <https://ghstmann.github.io/>.
+**This page is not the site.** This is the repository, and what follows is notes for
+whoever edits the pages. The site itself is <https://ghstmann.github.io/>.
 
-Abstracts are posted. Full texts are not, and go out by email on request.
+Abstracts are posted there. Full texts are not, and go out by email on request.
 
 ## Layout
 
