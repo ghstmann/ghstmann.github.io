@@ -33,7 +33,15 @@ summary: "One optional line shown on the Writing page."
 
 `_drafts/` holds unfinished posts and is never published. `_drafts/example-how-a-post-works.md`
 is a working template to copy. Posts appear at `/writing/<year>/<title>/` and are
-listed on `/writing.html`.
+listed at `/writing/`.
+
+**The permalink setting in `_config.yml` ends in a slash, so Jekyll gives pretty URLs to
+every file that has front matter.** A page called `writing.html` is served at `/writing/`,
+not `/writing.html`. This is why the paper pages must stay exactly as they are, with no
+front matter: Jekyll treats a file without front matter as a static file and copies it
+through byte for byte, which is what keeps `/AUC_SE.html` at that address. Adding front
+matter to a paper page to reuse the layout would silently move it to `/AUC_SE/` and break
+any citation of the old URL.
 
 The design lives in `_layouts/default.html`. Change it there and every page changes.
 
