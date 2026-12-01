@@ -4,13 +4,11 @@ title: Writing
 ---
 <h1>Writing</h1>
 
-<ul>
+<ul class="plain">
 {% for post in site.posts %}
-  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><br>
-    <span class="affil">{{ post.date | date: "%B %-d, %Y" }}{% if post.summary %}. {{ post.summary }}{% endif %}</span></li>
+  <li><p class="title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>
+    <p class="meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.summary %}. {{ post.summary }}{% endif %}</p></li>
 {% else %}
-  <li class="affil">Nothing posted yet.</li>
+  <li class="meta">Nothing posted yet.</li>
 {% endfor %}
 </ul>
-
-<footer><a href="{{ '/' | relative_url }}">Christopher Mann</a></footer>

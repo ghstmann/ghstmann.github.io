@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ghstmann.github.io/</loc></url>
+  <url><loc>https://ghstmann.github.io/research.html</loc></url>
+  <url><loc>https://ghstmann.github.io/cv.html</loc></url>
   <url><loc>https://ghstmann.github.io/AUC_SE.html</loc></url>
-  <url><loc>https://ghstmann.github.io/writing/</loc></url>
   <url><loc>https://ghstmann.github.io/PIT_TTC.html</loc></url>
+  <url><loc>https://ghstmann.github.io/writing/</loc></url>
 </urlset>
