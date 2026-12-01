@@ -97,7 +97,8 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--rule);
 
 /* ---- CV ---------------------------------------------------------------- */
 
-.dl { margin: 0 0 .5em; font-size: .92em; }
+.dl { margin: 0 0 .25em; font-size: .92em; }
+.profiles { margin: 0 0 .5em; font-size: .92em; }
 
 .entry { margin-bottom: 1.5em; }
 .entry .head { display: flex; justify-content: space-between; gap: 1.5em; align-items: baseline; }
@@ -132,6 +133,7 @@ th, td { text-align: left; padding: .4em .6em; border-bottom: 1px solid var(--ru
   body { font-size: 10.5pt; }
   .wrap { max-width: none; padding: 0; }
   nav, .dl { display: none; }
+  .profiles a::after { content: " (" attr(href) ")"; font-size: .9em; }
   a { color: #000; text-decoration: none; }
   h2 { page-break-after: avoid; }
   .entry { page-break-inside: avoid; }
